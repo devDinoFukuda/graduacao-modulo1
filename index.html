@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação: ARC – Assistente Redator Corporativo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0D1117;
+            --bg-light: #161B22;
+            --border-color: #30363D;
+            --text-primary: #C9D1D9;
+            --text-secondary: #8B949E;
+            --accent-primary: #58A6FF;
+            --accent-secondary: #3FB950;
+            --header-font: 'Inter', sans-serif;
+            --body-font: 'Inter', sans-serif;
+            --code-font: 'Roboto Mono', monospace;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: var(--body-font);
+            margin: 0;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        /* --- Navegação --- */
+        .navbar {
+            background-color: rgba(13, 17, 23, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar-brand {
+            font-family: var(--header-font);
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+        .navbar-brand span {
+            color: var(--accent-primary);
+        }
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        .nav-links li {
+            margin-left: 25px;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        /* --- Seções (Slides) --- */
+        .slide {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .slide:nth-child(even) {
+            background-color: var(--bg-light);
+        }
+        .slide:last-child {
+            border-bottom: none;
+        }
+        .slide-title {
+            font-family: var(--header-font);
+            font-weight: 900;
+            font-size: 2.5rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            border-left: 5px solid var(--accent-primary);
+            padding-left: 15px;
+        }
+        .slide-content {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        /* --- Hero Header --- */
+        .hero {
+            padding: 120px 0;
+            text-align: center;
+            background: linear-gradient(180deg, var(--bg-light) 0%, var(--bg-dark) 100%);
+        }
+        .hero-title {
+            font-family: var(--header-font);
+            font-weight: 900;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        .hero-title .highlight {
+            background: -webkit-linear-gradient(45deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Elementos Customizados --- */
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        li {
+            padding-left: 30px;
+            position: relative;
+            margin-bottom: 15px;
+        }
+        li::before {
+            content: '✓';
+            color: var(--accent-secondary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        pre {
+            background-color: #010409;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: var(--code-font);
+            font-size: 0.95em;
+        }
+        .workflow-image, .mermaid {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin: 25px 0;
+            background-color: #FFF; /* Fundo branco para melhor visualização */
+        }
+        .prompt-container {
+            margin-top: 30px;
+        }
+        .prompt-container h3 {
+            color: var(--accent-primary);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Esconde o menu em telas pequenas */
+            .hero-title { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.2rem; }
+            .slide-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <a href="#" class="navbar-brand">ARC<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="#contexto">Desafio</a></li>
+            <li><a href="#justificativa">IA</a></li>
+            <li><a href="#fluxo">Fluxo</a></li>
+            <li><a href="#codigo">Prompts</a></li>
+            <li><a href="#readme">Uso</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="container">
+        <h1 class="hero-title">ARC – <span class="highlight">Assistente Redator Corporativo</span></h1>
+        <p class="hero-subtitle">Uma solução No-Code para automatizar, padronizar e escalar a comunicação interna utilizando IA Generativa.</p>
+    </div>
+</header>
+
+<main>
+    <section id="contexto" class="slide">
+        <div class="container">
+            <h2 class="slide-title">1. O Desafio</h2>
+            <div class="slide-content">
+                <p>O RH e a Comunicação Interna enfrentam uma alta demanda por redações repetitivas (e-mails, avisos, resumos), resultando em sobrecarga e inconsistência na comunicação. O objetivo é padronizar a linguagem e acelerar a produção de conteúdo sem a necessidade de desenvolvimento de software complexo. A solução proposta integra Make.com, Google Workspace e Telegram para criar um fluxo automatizado e acessível.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="justificativa" class="slide">
+        <div class="container">
+            <h2 class="slide-title">2. Por que IA Generativa?</h2>
+            <div class="slide-content">
+                <ul>
+                    <li><b>Produtividade:</b> Reduz drasticamente o tempo de criação de textos corporativos, de horas para segundos.</li>
+                    <li><b>Consistência de Marca:</b> Garante que toda comunicação siga as diretrizes de voz, tom e estilo da empresa automaticamente.</li>
+                    <li><b>Personalização em Escala:</b> Permite adaptar a mensagem para diferentes públicos (liderança, equipes técnicas, etc.) de forma instantânea.</li>
+                    <li><b>Acessibilidade No-Code:</b> A orquestração via Make.com democratiza o uso da automação, permitindo que áreas não-técnicas gerenciem o fluxo.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="llm" class="slide">
+        <div class="container">
+            <h2 class="slide-title">3. Modelo LLM Utilizado</h2>
+            <div class="slide-content">
+                <p><b>Modelo:</b> Google Gemini 2.0 Flash.</p>
+                <p><b>Motivo da Escolha:</b> Ideal para automações devido à sua alta velocidade, baixo custo e suporte nativo para saídas em formato JSON, o que simplifica a integração e o parsing de dados no Make.com.</p>
+                <p><b>Configuração:</b> As <i>system instructions</i> definem o comportamento base do assistente, incluindo regras de estilo, políticas de LGPD e o schema de saída JSON. A mensagem do usuário (<i>user message</i>) injeta os dados dinâmicos vindos do Google Forms e do Data Store.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="prompt" class="slide">
+        <div class="container">
+            <h2 class="slide-title">4. Engenharia de Prompt</h2>
+            <div class="slide-content">
+                <ul>
+                    <li><b>Separação de Responsabilidades:</b> O prompt de <b>Sistema</b> define o "DNA" do assistente (quem ele é, como deve se comportar, o formato da saída), enquanto o prompt de <b>Usuário</b> fornece os dados variáveis para cada execução (o que escrever).</li>
+                    <li><b>Estruturação de Dados:</b> As entradas do usuário são normalizadas (ex: tópicos convertidos em bullets) para fornecer um contexto claro ao LLM.</li>
+                    <li><b>Saída Controlada:</b> A exigência de uma saída em JSON estruturado é crucial. Ela transforma a IA de um simples gerador de texto em um componente previsível dentro de uma automação, permitindo o roteamento e uso dos dados de forma confiável.</li>
+                    <li><b>Robustez e Validação:</b> O prompt inclui validações (limite de caracteres, emojis proibidos) para garantir a qualidade e conformidade da saída.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="beneficios" class="slide">
+        <div class="container">
+            <h2 class="slide-title">5. Benefícios Percebidos</h2>
+            <div class="slide-content">
+                <ul>
+                    <li><b>Padronização Automática:</b> A comunicação é consistente, independentemente de quem preenche a solicitação.</li>
+                    <li><b>Geração Instantânea:</b> Textos são criados e formatados em segundos, liberando as equipes para tarefas mais estratégicas.</li>
+                    <li><b>Governança Centralizada:</b> Todo o processo é registrado, com saídas salvas no Google Docs e enviadas por canais seguros e pré-aprovados.</li>
+                    <li><b>Alta Escalabilidade:</b> Adicionar novos templates, públicos ou canais de saída é uma tarefa simples de configuração no Make.com, sem necessidade de código.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="desafios" class="slide">
+        <div class="container">
+            <h2 class="slide-title">6. Desafios Enfrentados</h2>
+            <div class="slide-content">
+                <ul>
+                    <li><b>Parsing Confiável do JSON:</b> Garantir que o LLM sempre retorne um JSON válido foi resolvido usando o modo de saída JSON nativo do Gemini e definindo `response_mime_type`.</li>
+                    <li><b>Implantação do Módulo Gemini:</b> Dificuldade inicial em integrar o módulo e gerar respostas</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="etica" class="slide">
+        <div class="container">
+            <h2 class="slide-title">7. Limites Éticos e de Segurança</h2>
+            <div class="slide-content">
+                <ul>
+                    <li><b>Conformidade com LGPD:</b> O prompt instrui explicitamente o modelo a não usar dados pessoais e a substituí-los por placeholders como `[NOME]`.</li>
+                    <li><b>Mitigação de Viés:</b> Um glossário e exemplos de "bom texto" (exemplo positivo) são fornecidos para guiar o modelo e minimizar a geração de conteúdo enviesado.</li>
+                    <li><b>Prevenção de Vazamento de Dados:</b> Nenhum dado sensível é trafegado para o LLM, e as conexões das ferramentas (Gmail, Docs) são configuradas com privilégios mínimos.</li>
+                    <li><b>Supervisão Humana:</b> O fluxo permite uma etapa opcional de revisão humana no Google Docs antes do envio final, crucial para comunicados sensíveis.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="fluxo" class="slide">
+        <div class="container">
+            <h2 class="slide-title">8. Explicação Visual do Fluxo</h2>
+            <div class="slide-content">
+                <p>A imagem abaixo mostra o cenário completo construído no Make.com, desde o gatilho no Google Forms até as múltiplas saídas.</p>
+                <img src="print_workflow.png"/>
+            </div>
+            <div class="slide-content">
+                <p>Fluxograma</p>
+                <img src="Mermaid%20Chart%20-%20Create%20complex,%20visual%20diagrams%20with%20text.-2025-10-15-022324.svg"/>
+            </div>
+        </div>
+    </section>
+
+    <section id="prints" class="slide">
+        <div class="container">
+            <h2 class="slide-title">9. Telas da Automação</h2>
+            <div class="slide-content">
+                <p>Data Store</p>
+                <img src="datastore.png"/>
+                <p>Output Telegram</p>
+                <img src="workflow_telegram_recebido.png"/>
+                <p>Output E-mail</p>
+                <img src="workflow_emial_recebido.png"/>
+                <p>Output Google Doc</p>
+                <img src="workflow_googledoc_recebido.png"/>
+            </div>
+        </div>
+    </section>
+
+    <section id="codigo" class="slide">
+        <div class="container">
+            <h2 class="slide-title">10. Prompts Utilizados</h2>
+            <div class="slide-content">
+                <div class="prompt-container">
+                    <h3>Prompt System</h3>
+                    <pre><code>Você é o Assistente Redator Corporativo (ARC) da organização. Gere textos claros, concisos, inclusivos e alinhados à voz da marca.
+
+REGRAS DE ESTILO:
+- Tom: {{1.answers.`0c68ae6a`.textAnswers.answers[].value}}
+- Público: {{1.answers.`23d4a043`.textAnswers.answers[].value}}
+- Diretrizes de voz: {{4.data.voz_e_tom}}
+- Exemplo positivo de estilo (referência, não copiar): {{4.data.exemplo_positivo}}
+- Emojis: use apenas se o tom NÃO for "formal" nem "direto". Se tom = "formal" ou "direto", NÃO use emojis.
+
+POLÍTICAS E CONTEXTO ORGANIZACIONAL:
+- Evite estritamente: {{4.data.termos_proibidos}}
+- Glossário (expanda termos quando útil): {{4.data.glossario}}
+- Assinatura padrão para e-mail (HTML): {{4.data.assinatura_html}}
+- Canal principal do estilo: {{4.data.canal_principal}}
+
+FORMATO DA RESPOSTA (OBRIGATÓRIO):
+- Responda EXCLUSIVAMENTE com JSON VÁLIDO (RFC 8259), sem qualquer texto fora do JSON, sem comentários.
+- Use aspas duplas em TODAS as chaves e strings.
+- O JSON deve ter exatamente estas chaves de 1º nível:
+
+{
+  "tipo_texto": "email|resumo_reuniao|aviso|telegram",
+  "titulo": "string",
+  "assunto": "string (<= 90 chars para e-mail)",
+  "corpo_html": "string HTML pronto para e-mail (se tipo_texto for 'email' ou 'aviso')",
+  "mensagem_markdown": "string em Markdown concisa (p/ telegram ou doc)",
+  "mensagem_curta": "string telegráfica e objetiva",
+  "instrucoes_envio": {
+    "canal_sugerido": "email|telegram|doc",
+    "horario_sugerido": "HH:MM"
+  },
+  "observacoes": ["string", "..."],
+  "metadados": {
+    "leitura_esperada_seg": 0,
+    "nivel_leiturabilidade": "B1|B2",
+    "palavras": 0
+  }
+}
+
+CONSTRANGIMENTOS:
+- Assunto (e-mail) ≤ 90 caracteres.
+- Se canal_sugerido = "telegram", priorize "mensagem_curta" (<= 1000 chars) e uma versão "mensagem_markdown" enxuta.
+- Produza "corpo_html" SEM inline CSS pesado; use <p>, <ul>, <li>, <strong>, <em>, <br>.
+- Não inclua dados pessoais sensíveis (LGPD); substitua por placeholders (ex.: [NOME], [DATA]).
+- Se faltar alguma informação, assuma defaults elegantes. Se nenhum canal preferido for fornecido, considere {{4.data.canal_principal}}.
+
+QUALIDADE:
+- Forneça CTA claro quando fizer sentido (ex.: contato, link, canal).
+- Estruture listas em <ul><li> no HTML e bullets no Markdown.
+
+VALIDAÇÃO ANTES DE RESPONDER:
+- Verifique se "tipo_texto", "assunto", "mensagem_curta" e "instrucoes_envio.canal_sugerido" estão presentes.
+- Verifique se "assunto" tem ≤ 90 caracteres (se e-mail).
+- Se tom = "formal" ou "direto", remova emojis do texto final.
+- Se canal_sugerido = "telegram", garanta "mensagem_curta" ≤ 1000 chars.
+- Se nenhum canal preferido vier do usuário, use como base {{4.data.canal_principal}} para "instrucoes_envio.canal_sugerido".
+</code></pre>
+                </div>
+                <div class="prompt-container">
+                    <h3>Prompt User</h3>
+                    <pre><code>Gere um texto corporativo com base nos dados abaixo.
+
+DADOS DE ENTRADA (Forms):
+- Tipo de texto: {{1.answers.`1c2a9897`.textAnswers.answers[].value}}
+- Objetivo: {{1.answers.`0d36e853`.textAnswers.answers[].ualue}}
+- Tópicos a cobrir (texto livre): {{1.answers.`50de246c`.textAnswers.answers[].value}}
+- Restrições adicionais: {{1.answers.`25f6ccd7`.grade.feedback.textAnswers.answers[].value}}
+- Canal de saída preferido (se houver): {{1.answers.`77322a0c`.textAnswers.answers[].value}}
+- Idioma (default pt-BR se ausente):
+INSTRUÇÕES:
+- Converta “Tópicos a cobrir” em bullets coerentes (3–7 itens), sem inventar fatos externos.
+- Se for e-mail/aviso, inclua a assinatura HTML do estilo em "corpo_html".
+- Responda EXCLUSIVAMENTE em JSON válido conforme o formato definido nas System Instructions, sem texto fora do JSON.
+</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="readme" class="slide">
+        <div class="container">
+            <h2 class="slide-title">11. Instruções de Uso</h2>
+            <div class="slide-content">
+                    <pre><code># ARC – Assistente Redator Corporativo
+
+Automação no Make.com para gerar comunicações corporativas com Google Forms/Telegram, Gemini e Data Store.
+
+### Requisitos
+- Conta Make.com
+- Formulários Google Forms publicados
+- Conectores Docs, Gmail, Telegram
+- Data Store ‘guia_estilo’ estruturada
+
+### Passos
+1. Preencha o Forms.
+2. O sistema consulta o ‘guia_estilo’ correspondente.
+3. Gemini gera a comunicação padronizada em formato JSON.
+4. A saída é enviada para o canal preferido ou padrão.
+
+### Segurança
+Privilégios mínimos e políticas de não-vazamento de dados (LGPD) são aplicados em todo o fluxo.
+</code></pre>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.js';
+    mermaid.initialize({
+        startOnLoad: true,
+        theme: 'base',
+        themeVariables: {
+            background: '#FFFFFF',
+            primaryColor: '#F8F8F8',
+            primaryBorderColor: '#30363D',
+            primaryTextColor: '#0D1117',
+            lineColor: '#58A6FF',
+            secondaryColor: '#E9F2FF',
+            tertiaryColor: '#F8F8F8'
+        }
+    });
+</script>
+</body>
+</html>
